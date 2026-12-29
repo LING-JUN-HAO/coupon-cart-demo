@@ -18,6 +18,12 @@ const {
   removeItem,
   applyCoupon,
 } = useCart()
+
+function onQuantityChange(item, event) {
+  updateQuantity(item.id, Number(event.target.value))
+  // 數量小於 1 會被擋下，把輸入框還原成實際的數量
+  event.target.value = item.quantity
+}
 </script>
 
 <template>
@@ -38,8 +44,9 @@ const {
         <input
           type="number"
           min="1"
+          :aria-label="`${item.name} 數量`"
           :value="item.quantity"
-          @change="updateQuantity(item.id, Number($event.target.value))"
+          @change="onQuantityChange(item, $event)"
         />
         <button @click="removeItem(item.id)">移除</button>
       </li>
