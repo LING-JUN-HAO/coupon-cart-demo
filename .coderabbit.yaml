@@ -1,3 +1,7 @@
 language: zh-TW
 reviews:
   profile: chill
+  auto_review:
+    # 開 PR 時審一次；之後 push 不再自動審，需要時留言 @coderabbitai review
+    enabled: true
+    auto_incremental_review: false
