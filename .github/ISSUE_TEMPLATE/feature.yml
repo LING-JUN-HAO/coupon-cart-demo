@@ -1,0 +1,42 @@
+name: 功能需求
+description: 新增功能或修改既有規則
+title: "[功能] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: 需求
+      description: 要做什麼？為什麼要做？
+      placeholder: 想在購物車加入一張折 100 元的優惠券，讓客人買多一點。
+    validations:
+      required: true
+  - type: textarea
+    id: rules
+    attributes:
+      label: 規則
+      description: 列出要考慮的情境，以及這次決定怎麼處理。
+      placeholder: |
+        - 使用門檻：
+        - 邊界值：
+        - 商品異動：
+    validations:
+      required: true
+  - type: textarea
+    id: scenarios
+    attributes:
+      label: 驗收條件
+      description: 每個情境用 Given、When、Then 寫一段。
+      render: gherkin
+      placeholder: |
+        Scenario: 情境名稱
+          Given 一開始的狀態
+          When 使用者做了什麼
+          Then 應該看到什麼
+    validations:
+      required: true
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: 這次不做
+      description: 先講清楚哪些不在這次範圍內。

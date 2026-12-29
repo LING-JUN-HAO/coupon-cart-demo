@@ -1,0 +1,29 @@
+name: Bug 回報
+description: 程式的行為跟預期不一樣
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: 發生了什麼
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 重現方式
+      description: 用 Given、When、Then 描述怎麼讓問題再出現一次。
+      render: gherkin
+      placeholder: |
+        Given 購物車裡只有一支 45 元的筆
+        When 套用折 100 元的優惠券
+        Then 總金額變成 0 元
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 預期結果
+    validations:
+      required: true
