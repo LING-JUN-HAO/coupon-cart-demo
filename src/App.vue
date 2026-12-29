@@ -7,7 +7,17 @@ const products = [
   { id: 3, name: '後背包', price: 890 },
 ]
 
-const { items, subtotal, addItem, removeItem } = useCart()
+const {
+  items,
+  subtotal,
+  total,
+  appliedCoupon,
+  couponError,
+  addItem,
+  updateQuantity,
+  removeItem,
+  applyCoupon,
+} = useCart()
 </script>
 
 <template>
@@ -24,11 +34,23 @@ const { items, subtotal, addItem, removeItem } = useCart()
     <h2>已選商品</h2>
     <ul>
       <li v-for="item in items" :key="item.id">
-        {{ item.name }} × {{ item.quantity }}
+        {{ item.name }}
+        <input
+          type="number"
+          min="1"
+          :value="item.quantity"
+          @change="updateQuantity(item.id, Number($event.target.value))"
+        />
         <button @click="removeItem(item.id)">移除</button>
       </li>
     </ul>
 
     <p>小計：{{ subtotal }} 元</p>
+
+    <button :disabled="!!appliedCoupon" @click="applyCoupon()">套用折 100 元優惠券</button>
+    <p v-if="couponError" role="alert">{{ couponError }}</p>
+    <p v-if="appliedCoupon">已折抵 {{ appliedCoupon.discount }} 元</p>
+
+    <p>總金額：{{ total }} 元</p>
   </main>
 </template>
