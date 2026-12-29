@@ -8,4 +8,7 @@
 ```bash
 npm install
 npm run dev
+npm test
 ```
+
+Commit 之前，Husky 會先跑一次 `npm test`，測試沒過就不會 Commit。

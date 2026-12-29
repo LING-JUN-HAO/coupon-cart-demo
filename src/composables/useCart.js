@@ -16,9 +16,16 @@ export function useCart() {
     }
   }
 
+  function updateQuantity(id, quantity) {
+    const found = items.value.find((item) => item.id === id)
+    if (found && quantity >= 1) {
+      found.quantity = quantity
+    }
+  }
+
   function removeItem(id) {
     items.value = items.value.filter((item) => item.id !== id)
   }
 
-  return { items, subtotal, addItem, removeItem }
+  return { items, subtotal, addItem, updateQuantity, removeItem }
 }
